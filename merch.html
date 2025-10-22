@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+    ,<head>
+        <title>UC Civil and Environmental Society</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+      <header>
+        <div class="logo">
+          <a href="index.html">
+            <img src="Sponsors/Screenshot 2025-10-16 at 07.14.19.jpg" alt="Site Logo">
+          </a>
+        </div>
+      
+        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+      
+        <nav class="nav-links">
+          <ul>
+            <li><a href="industry.html">Industry</a></li>
+            <li><a href="academic.html">Academic</a></li>
+            <li><a href="social.html">Social</a></li>
+            <li><a href="index.html#mahi">Mahi</a></li>
+            <li><a href="index.html#sponsors">Sponsors</a></li>
+            <li><a href="#exec">Exec</a></li>
+            <li><a href="merch.html">Merch</a></li>
+            <li><a href="index.html" class="register">REGISTER</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="main" class="main">
+          <h1>Merchandise</h1>
+          <p>Merch Coming Soon!</p>
+          <img src="Images/constructiongrapic.jpg" alt="">
+        </section>
+      </main>
+      
+      <footer>
+        <div class="footer-container">
+            <!-- Logo on the left -->
+            <div class="logofoot">
+                <img src="Sponsors/Sticker Logo.png" alt="Site Logo">
+            </div>
+    
+            <!-- Links on the right -->
+            <div class="footer-links">
+                <ul class="link-column">
+                  <h3>Socials</h3>
+                  <li><a href="index.html">Instagram</a></li>
+                  <li><a href="index.html">Faceboook</a></li>
+                  <li><a href="index.html">LinkedIn</a></li>
+                  <li><a href="index.html">Email</a></li>
+                </ul>
+                <ul class="link-column">
+                  <h3>Navigation</h3>
+                  <li><a href="industry.html">Industry</a></li>
+                  <li><a href="academic.html">Academic</a></li>
+                  <li><a href="social.html">Social</a></li>
+                  <li><a href="index.html#mahi">Mahi</a></li>
+                  <li><a href="index.html#sponsors">Sponsors</a></li>
+                  <li><a href="#exec">Exec</a></li>
+                  <li><a href="merch.html">Merch</a></li>
+                  <li><a href="index.html">REGISTER</a></li>
+                </ul>
+            </div>
+        </div>
+      </footer>
+
+      <!-- ===== MOBILE MENU JS ===== -->
+      <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (!menuToggle || !navLinks) return;
+
+            // Function to hide nav
+            function hideNav() {
+                navLinks.classList.remove('showing');
+                navLinks.classList.add('hiding');
+                navLinks.addEventListener('animationend', () => {
+                    navLinks.classList.remove('hiding');
+                    navLinks.style.display = 'none';
+                }, { once: true });
+            }
+
+            // Toggle menu on click
+            menuToggle.addEventListener('click', () => {
+                if (navLinks.classList.contains('showing')) {
+                    hideNav();
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.classList.remove('hiding');
+                    navLinks.classList.add('showing');
+                }
+            });
+
+            // Close menu when clicking any link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('showing')) {
+                        hideNav();
+                    }
+                });
+            });
+
+            // Restore desktop nav on resize
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 900) {
+                    navLinks.style.display = '';
+                    navLinks.classList.remove('showing', 'hiding');
+                }
+            });
+        });
+    </script>
+    </body>
+</html>

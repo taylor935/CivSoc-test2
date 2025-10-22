@@ -1,0 +1,992 @@
+*, *::before,*::after{
+    box-sizing: border-box;
+}
+
+/* ================= Base ================= */
+:root {
+    --primary-color: cornflowerblue;
+    --header-color: rgb(60,117,184);
+    --footer-color: linear-gradient(to right,rgb(86,187,237), rgb(60,117,184));
+    --text-color: #000;
+    --link-color: white;
+    --link-hover-color: #ccc;
+    --nav-shift: 10px; /* adjust this value to shift nav left */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text-color);
+    font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+
+/* ===== Remove unwanted page edges ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Remove browser default body spacing */
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+  }
+  
+  /* Prevent top/bottom section gaps */
+  body > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  
+  body > *:last-child {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .main-container {
+    margin: -15px 0px;
+    padding: 0;
+  }
+
+  /* Remove gaps before footer */
+  footer {
+    margin-top: 0 !important;
+  }
+
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Classes triggered by JS */
+.nav-links.showing {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.nav-links.hiding {
+    animation: slideUp 0.3s ease forwards;
+}
+
+:root {
+    --nav-shift: 10px; /* adjust to nudge nav left on desktop */
+}
+
+/* ===================== HEADER ===================== */
+header {
+    background-color: rgba(255, 255, 255, 0.2); /* very transparent white */
+    backdrop-filter: blur(10px);                /* blur the content behind */
+    -webkit-backdrop-filter: blur(10px);        /* Safari support */
+    border-bottom: 1px solid rgba(255,255,255,0.3); /* subtle glass border */
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+}
+
+/* ===== Logo container ===== */
+header .logo {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+}
+
+/* ===== Logo image ===== */
+header .logo img {
+    display: block;
+    max-height: 60px;         /* smaller max height so header isn’t huge */
+    width: auto;
+    transition: max-height 0.3s ease-in-out;
+}
+
+/* ===== Desktop nav (default) ===== */
+.nav-links {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    background: none;
+    text-align: left;
+    padding: 0;
+    margin-right: var(--nav-shift);
+    padding: 10px;
+}
+
+/* Nav list and links */
+.nav-links ul {
+    display: flex;
+    gap: 10px;              /* space between links */
+    align-items: center;    /* vertical alignment */
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* All links except register */
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: transparent; /* no background by default */
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: rgb(86, 187, 237); /* background on hover */
+}
+
+/* Register link — always green */
+.nav-links a.register {
+    background-color: rgba(157,197,84,1);  /* normal green */
+    color: white;
+    transition: background-color 0.3s ease; /* smooth transition */
+}
+
+/* Register hover — darker green */
+.nav-links a.register:hover {
+    background-color: rgba(120,170,60,1);  /* darker green on hover */
+}
+/* ===== Hamburger Button ===== */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 25;
+}
+
+/* ===== Mobile / Narrow Screen ===== */
+@media (max-width: 900px) {
+    header .logo img {
+        max-height: 50px;       /* shrink logo on mobile */
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgb(86, 187, 237, .8);
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+        z-index: 15;
+        margin-right: 0;
+    }
+
+    .nav-links ul {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== Slide Animations ===== */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+.nav-links.showing {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.nav-links.hiding {
+    animation: slideUp 0.3s ease forwards;
+}
+
+
+
+/* ================= Footer ================= */
+footer {
+    /* use multiple backgrounds: PNG on top, gradient underneath */
+    background: 
+        url('Images/soil_profile-removebg-preview.png') repeat-x bottom center / auto 80px,
+        linear-gradient(to right, rgb(86,187,237), rgb(60,117,184)); /* gradient */
+    
+    color: var(--link-color);
+    padding: 20px;
+}
+
+footer .footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+footer .logofoot img {
+    max-height: 180px;
+    width: auto;
+    display: block;
+    align-items: center;
+
+    /* add white circle behind */
+    background-color: white;
+    border-radius: 50%; /* makes the background circular */  
+    padding: 1px;
+}
+
+footer .footer-links {
+    display: flex;
+    gap: 40px; /* space between columns */
+}
+
+footer .footer-links .link-column h3 {
+    color: var(--link-color); /* headings now match link color */
+    margin-bottom: 10px;      
+    font-weight: bold;        
+    font-size: 1.5rem;          
+}
+
+footer .footer-links .link-column {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+footer .footer-links .link-column li {
+    margin-bottom: 10px;
+}
+
+footer .footer-links .link-column a {
+    color: var(--link-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer .footer-links .link-column a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive: stack everything vertically on small screens */
+@media (max-width: 700px) {
+    footer .footer-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    footer .footer-links {
+        flex-direction: row;
+        gap: 20px;
+    }
+}
+
+/* ================= Welcome Section ================= */
+.welcome-section {
+    position: relative;      /* container for overlay */
+    height: 600px;           /* adjust as needed */
+    background-color: #1e1e1e; /* optional, or transparent */
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Header inside the section */
+.welcome-graphic h1 {
+    position: relative;     /* no longer absolute */
+    bottom: auto;
+    left: auto;
+    transform: none;
+    font-size: clamp(1.5rem, 6vw, 4rem);
+    text-transform: uppercase;
+    color: rgb(0, 0, 0);
+    letter-spacing: 1rem;
+    z-index: 2;
+    margin: 0;
+    padding-top: 2rem;
+    text-align: center;
+}
+
+/* Graphic overlay along bottom of div */
+.overlay-graphic {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;          /* or fixed width */
+    height: auto;
+    z-index: 1;
+    pointer-events: none; /* so it doesn’t block clicks */
+}
+
+/* ================= Carousel ================= */
+.carousel {
+    position: absolute;      /* fill section */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;              /* behind text */
+    overflow: hidden;
+}
+
+/* Reset UL */
+.carousel > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Slides container (the "track") */
+[data-slides] {
+    display: flex;                           /* lay out slides horizontally */
+    transition: transform 0.8s ease-in-out;  /* smooth slide motion */
+    height: 100%;                            /* fill the carousel height */
+}
+
+/* Individual slides */
+.slide {
+    flex: 0 0 100%;        /* each slide = 100% width of carousel */
+    height: 100%;          /* each slide fills carousel height */
+}
+
+/* Slide images */
+.slide > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;      /* crops edges to fit 600px height */
+    object-position: center;/* crops toward the image center */
+    display: block;
+}
+
+/* Navigation buttons */
+.prev, .next {
+    position: absolute;
+    top: 80%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2); /* translucent white */
+    backdrop-filter: blur(6px);                  /* frosted glass effect */
+    -webkit-backdrop-filter: blur(6px);          /* Safari support */
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 12px;                          /* rounded edges */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);       /* floating effect */
+    z-index: 10;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.prev:hover, .next:hover {
+    background-color: rgb(60,117,184,.8);
+}
+
+
+
+/* ================= What We Do Section ================= */
+#what-we-do {
+    text-align: center;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Section Title */
+#what-we-do h1 {
+    font-size: 2.2em;
+    margin-bottom: 5px;
+}
+
+/* === Container that holds all bands === */
+#what-we-do .bands-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    margin: 0; /* 10px margins on each side */
+    gap: 0;    /* 10px gaps between bands */
+}
+
+/* === Each colored "band" === */
+#what-we-do .color-band {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* center figure horizontally */
+    align-items: center;     /* center figure vertically */
+    height: var(--strip-height, 260px); /* adjustable height */
+    position: relative; /* allow background graphics inside */
+    overflow: hidden;
+}
+
+/* === Band colors & graphic overlay === */
+#what-we-do .color-band:nth-child(1) {
+    background-color: rgb(86, 187, 237); /* light blue */
+}
+/* Second and third band colors */
+#what-we-do .color-band:nth-child(2) {
+    background-color: rgb(60, 117, 184); /* deep blue */
+}
+#what-we-do .color-band:nth-child(3) {
+    background-color: rgb(157, 197, 84); /* green */
+}
+
+/* === Figures (fixed-size cards) === */
+#what-we-do figure {
+    width: 200px;
+    height: 200px;
+    margin: 0;
+    border-radius: 2px;
+    overflow: hidden;
+    background-color: white;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Image styling */
+#what-we-do figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+#what-we-do figure:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+}
+
+/* Caption overlay */
+#what-we-do figure figcaption {
+    position: absolute;
+    bottom: 5px;
+    right: 0;
+    color: white;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 2.7em;
+    white-space: nowrap;
+    transform: scaleY(2);
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+#what-we-do figure figcaption:hover {
+    transform: scaleX(1.05);
+    text-shadow: 0 8px 10px rgba(0,0,0,0.4);
+}
+
+/* Caption links */
+#what-we-do figure figcaption a,
+#what-we-do figure figcaption a:link,
+#what-we-do figure figcaption a:visited {
+    color: white !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* === Narrow Mode (stack vertically) === */
+@media (max-width: 720px) {
+    #what-we-do .bands-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin: 0;
+        width: 100%;
+    }
+
+    #what-we-do .color-band {
+        width: 100%;
+        height: calc(200px + 20px);
+        justify-content: center;
+        align-items: center;
+        padding: 10px 0;
+        box-sizing: border-box;
+    }
+
+    #what-we-do figure {
+        height: 200px;
+    }
+
+    /* Adjust graphic scaling for smaller screens */
+    #what-we-do .color-band:nth-child(1)::after {
+        min-height: 80px;
+        background-size: cover;
+    }
+}
+
+
+
+
+
+/* ================= Mahi & Sponsors Section ================= */
+.mahi, .sponsors {
+    position: relative;
+    padding: 60px 20px;
+    color: black;
+    background-size: cover;
+    background-position: center;
+}
+
+#mahi {
+    background: url('Images/card.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+#sponsors {
+    background: url('Images/cq5dam.web.1280.1280.jpeg') no-repeat center center;
+    background-size: cover;
+}
+
+/* Optional gradient overlay */
+.mahi::before, .sponsors::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.7);
+    z-index: 0;
+}
+
+/* Flex container for image + text */
+.mahi .content-row, .sponsors .content-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    position: relative;
+    z-index: 1;
+}
+
+.mahi .content-row img, .sponsors .content-row img {
+    flex: 0 1 auto;
+    width: 800px;
+    max-width: 80vw;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.mahi .text-content, .sponsors .text-content {
+    flex: 1 1 auto;
+    min-width: 250px;
+    color: black;
+    font-size: 1.1em;
+    line-height: 1.6;
+    text-align: left;
+}
+
+@media (max-width: 1200px) {
+    .mahi .content-row, .sponsors .content-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .mahi .content-row img, .mahi .text-content,
+    .sponsors .content-row img, .sponsors .text-content {
+        width: 90%;
+        flex: none;
+    }
+
+    .mahi .text-content, .sponsors .text-content {
+        text-align: center;
+        margin-top: 20px;
+    }
+}
+.content-row img {
+    flex: 0 1 auto;         /* keep your sizing */
+    width: 800px;
+    max-width: 80vw;
+    height: auto;
+    border-radius: 10px;
+    object-fit: cover;
+
+    /* Box shadow for the image */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.8);
+}
+
+
+
+
+
+/* ================= Exec Section ================= */
+.exec {
+    text-align: center;
+    padding: 20px 20px;
+    background: linear-gradient(to right, rgb(86,187,237), rgb(60,117,184)); /* gradient */
+}
+
+.exec h1 {
+    font-size: 8em;
+    transform: scaleY(0.8);
+    letter-spacing: 2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* Team pairs */
+.team-pair {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin: 40px 0;
+}
+
+.team-pair .exec-row {
+    flex: 1 1 45%;
+    min-width: 280px;
+    margin-top: 0;
+}
+
+/* Exec row layout */
+.exec-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.exec-row .figure-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.exec-row .team-title {
+    flex-basis: 100%;
+    font-size: 1.6em;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2rem;
+}
+
+.exec-row figure {
+    text-align: center;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.exec-row img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.exec-row img:hover {
+    transform: scale(1.05);
+}
+
+.exec-row figcaption {
+    margin: 0;
+}
+
+.exec-row .role {
+    display: block;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: white;
+}
+
+.exec-row .name {
+    display: block;
+    font-size: 1em;
+    font-weight: 400;
+    color: #333;
+}
+
+.exec-row.officers .figure-row {
+    justify-content: center;
+}
+
+/* Responsive Exec adjustments */
+@media (max-width: 900px) {
+    .team-pair {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .team-pair .exec-row {
+        flex: 1 1 100%;
+        margin-bottom: 20px;
+    }
+
+    .exec-row .figure-row {
+        gap: 15px;
+    }
+
+    .exec-row img {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+
+/* ================= Sponsors Logos Section ================= */
+.sponsors-logos {
+    background-color: #f8f8f8; /* light background for section */
+    text-align: center;
+}
+
+/* Row container for each tier */
+.sponsors-logos .figures-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 20px; /* spacing between tiers */
+}
+
+/* Steel tier - largest logos */
+.sponsors-logos .figures-row.steel img {
+    height: 250px;
+    width: auto;     /* auto height to preserve aspect ratio */
+    object-fit: contain;
+    border-radius: 0;  /* remove rounding */
+    box-shadow: none;  /* remove shadow */
+    transition: transform 0.3s;
+}
+
+/* Timber tier - medium logos */
+.sponsors-logos .figures-row.timber img {
+    height: 80px;
+    width: auto;   
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.3s;
+}
+
+/* Concrete tier - smallest logos */
+.sponsors-logos .figures-row.concrete img {
+    height: 80px;
+    width: auto;   
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.3s;
+}
+
+/* Hover effect for all logos (optional subtle zoom) */
+.sponsors-logos .figures-row img:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================== General Events Section Styling ================== */
+.events {
+    text-align: center;       /* center all titles and paragraphs */
+    padding: 60px 20px;
+    position: relative;       /* required for overlay */
+    background-size: cover;             
+    background-position: center;        
+    background-repeat: no-repeat;       
+    overflow: hidden;                   
+    max-width: 1200px;        /* cap width to prevent distortion */
+    margin: 40px auto;        /* centered with auto side margins */
+    border-radius: 10px;      /* optional, can remove if not desired */
+}
+
+/* Headings */
+.events h1,
+.events h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+/* Paragraphs */
+.events p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto 30px auto; /* spacing below paragraph */
+    color: inherit;           /* inherit text color from section */
+}
+
+/* Images container inside any events section */
+.events .images-container {
+    display: flex;
+    flex-wrap: wrap;          
+    justify-content: center;  
+    gap: 20px;                
+    margin-top: 20px;         
+}
+
+/* Flexible images inside events sections */
+.events .images-container img {
+    flex: 1 1 200px;          
+    max-width: 450px;         
+    aspect-ratio: 1.5 / 1;      
+    object-fit: cover;        
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, flex 0.3s ease;
+}
+
+/* Hover effect */
+.events .images-container img:hover {
+    transform: scale(1.05);
+}
+
+/* Overlay for any event section */
+.events::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.8);  /* default semi-transparent overlay */
+    z-index: 0;
+}
+
+/* Ensure section content is above overlay */
+.events > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ================== Main Section Styling ================== */
+.main {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    color: #333;
+    position: relative;
+    overflow: hidden;
+
+    /* Default or fallback background */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Optional soft overlay (if you want text readability over bg) */
+.main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 0;
+}
+
+/* Bring text and image above overlay */
+.main > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* The image INSIDE the section */
+.main img {
+    width: 350px;          /* adjust size */
+    height: auto;
+    margin-top: 20px;      /* spacing from text */
+    border-radius: 10px;   /* optional rounding */
+    object-fit: contain;   /* keeps full image visible */
+}
+
+/* ================== Responsive: 1200px and below (narrow mode) ================== */
+@media (max-width: 1200px) {
+    .events {
+        margin: 20px 15px;      /* small side margins */
+        padding: 40px 20px;     
+    }
+
+    .events .images-container img {
+        flex: 1 1 150px;        
+        max-width: 300px;       
+    }
+}
+
+/* ================== Responsive: 700px and below (mobile) ================== */
+@media (max-width: 700px) {
+    .events .images-container img {
+        flex: 1 1 120px;      
+        max-width: 300px;     
+    }
+}
+
+/* ================== Section-specific overlays ================== */
+#section-2::before {
+    background: rgba(0,0,0,0.7); /* darker overlay for section 2 */
+}
+
+#section-3::before {
+    background: rgba(255,255,255,0.6); /* lighter overlay for section 3 */
+}
+
+/* ================== Section-specific text colors ================== */
+
+/* Section 2: always white text */
+#section-2,
+#section-2 p,
+#section-2 h1,
+#section-2 h2 {
+    color: #cbcbcb;
+}
+
+/* Sections 1 & 3: matching customizable text color */
+#section-1,
+#section-1 p,
+#section-1 h1,
+#section-1 h2,
+#section-3,
+#section-3 p,
+#section-3 h1,
+#section-3 h2 {
+    color: #333333;  /* change this color to whatever you want for sections 1 & 3 */
+}
